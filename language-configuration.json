@@ -1,0 +1,22 @@
+{
+  "comments": { "lineComment": "$" },
+  "brackets": [["(", ")"], ["[", "]"]],
+  "autoClosingPairs": [
+    { "open": "(", "close": ")" },
+    { "open": "[", "close": "]" },
+    { "open": "\"", "close": "\"", "notIn": ["string"] },
+    { "open": "“", "close": "”", "notIn": ["string"] }
+  ],
+  "surroundingPairs": [["(", ")"], ["[", "]"], ["\"", "\""], ["'", "'"]],
+  "wordPattern": "[\\p{L}\\p{N}_]+",
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*(algorisme\\b.*|acci[oó]\\b.*|funci[oó]\\b.*|inici|const|var|tipus|.*:\\s*registre|.*\\bllavors|sin[oó]|.*\\bfer|fer|opci[oó]\\b.*)\\s*(\\$.*)?$",
+    "decreaseIndentPattern": "^\\s*(f(algorisme|acci[oó]|funci[oó]|const|var|tipus|registre|si|mentre|per|opci[oó])|inici|sin[oó]|mentre\\s*\\(.*\\)\\s*$)\\b"
+  },
+  "folding": {
+    "markers": {
+      "start": "^\\s*(algorisme|acci[oó]|funci[oó]|tipus|const|var|si|mentre|per|opci[oó]|fer)\\b(?!.*\\bf(si|mentre|per|const|var)\\b)",
+      "end": "^\\s*(f(algorisme|acci[oó]|funci[oó]|tipus|const|var|si|mentre|per|opci[oó]))\\b"
+    }
+  }
+}

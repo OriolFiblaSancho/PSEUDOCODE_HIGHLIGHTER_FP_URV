@@ -1,0 +1,191 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Pseudocodi FPI",
+  "scopeName": "source.pseudocodi",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#char"
+    },
+    {
+      "include": "#declaration"
+    },
+    {
+      "include": "#keyword"
+    },
+    {
+      "include": "#type"
+    },
+    {
+      "include": "#constant"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#builtin"
+    },
+    {
+      "include": "#call"
+    },
+    {
+      "include": "#field"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.dollar.pseudocodi",
+      "match": "\\$.*$"
+    },
+    "string": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.pseudocodi",
+          "begin": "\"",
+          "end": "\"|$",
+          "patterns": [
+            {
+              "name": "constant.character.escape.pseudocodi",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.double.pseudocodi",
+          "begin": "“",
+          "end": "[”\"]|$"
+        }
+      ]
+    },
+    "char": {
+      "name": "string.quoted.single.pseudocodi",
+      "match": "['‘](?:\\\\.|[^'’\\\\])['’]"
+    },
+    "declaration": {
+      "patterns": [
+        {
+          "match": "(?<![\\p{L}\\p{N}_])(?:algorisme|acció|accio|funció|funcio)(?![\\p{L}\\p{N}_])\\s+([\\p{L}_][\\p{L}\\p{N}_]*)",
+          "captures": {
+            "0": {
+              "name": "keyword.other.declaration.pseudocodi"
+            },
+            "1": {
+              "name": "entity.name.function.pseudocodi"
+            }
+          }
+        },
+        {
+          "match": "^\\s*([\\p{L}_][\\p{L}\\p{N}_]*)\\s*:\\s*(?<![\\p{L}\\p{N}_])(?:registre)(?![\\p{L}\\p{N}_])",
+          "captures": {
+            "0": {
+              "name": "keyword.other.declaration.pseudocodi"
+            },
+            "1": {
+              "name": "entity.name.type.pseudocodi"
+            }
+          }
+        }
+      ]
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "name": "keyword.other.declaration.pseudocodi",
+          "match": "(?<![\\p{L}\\p{N}_])(?:f?algorisme|f?acció|f?accio|f?funció|f?funcio|inici|f?const|f?var|f?tipus|f?registre|retorna)(?![\\p{L}\\p{N}_])"
+        },
+        {
+          "name": "keyword.control.pseudocodi",
+          "match": "(?<![\\p{L}\\p{N}_])altre\\s+cas(?![\\p{L}\\p{N}_])"
+        },
+        {
+          "name": "keyword.control.pseudocodi",
+          "match": "(?<![\\p{L}\\p{N}_])(?:f?si|llavors|sino|sinó|f?mentre|fer|f?per|fins|pas|f?opció|f?opcio)(?![\\p{L}\\p{N}_])"
+        },
+        {
+          "name": "keyword.other.pseudocodi",
+          "match": "(?<![\\p{L}\\p{N}_])(?:taula|de|d(?=[’']))(?![\\p{L}\\p{N}_])"
+        }
+      ]
+    },
+    "type": {
+      "patterns": [
+        {
+          "name": "storage.type.pseudocodi",
+          "match": "(?<![\\p{L}\\p{N}_])(?:enters?|reals?|booleà|booleans?|boolea|caràcters?|caracters?|cadena|fitxers?)(?![\\p{L}\\p{N}_])"
+        },
+        {
+          "name": "storage.type.pseudocodi",
+          "match": "(?<=d[’'])(?:enters|reals|caràcters|caracters|booleans)(?![\\p{L}\\p{N}_])"
+        },
+        {
+          "name": "entity.name.type.pseudocodi",
+          "match": "(?<![\\p{L}\\p{N}_])[\\p{Ll}_][\\p{L}\\p{N}_]*_t(?![\\p{L}\\p{N}_])"
+        }
+      ]
+    },
+    "constant": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.pseudocodi",
+          "match": "(?<![\\p{L}\\p{N}_])(?:cert|fals)(?![\\p{L}\\p{N}_])"
+        },
+        {
+          "name": "variable.other.constant.pseudocodi",
+          "match": "(?<![\\p{L}\\p{N}_])[\\p{Lu}_][\\p{Lu}\\p{N}_]*\\p{Lu}[\\p{Lu}\\p{N}_]*(?![\\p{L}\\p{N}_])|(?<![\\p{L}\\p{N}_])\\p{Lu}(?![\\p{L}\\p{N}_])"
+        }
+      ]
+    },
+    "number": {
+      "name": "constant.numeric.pseudocodi",
+      "match": "(?<![\\p{L}\\p{N}_])\\d+(?:\\.\\d+)?(?![\\p{L}\\p{N}_])"
+    },
+    "operator": {
+      "patterns": [
+        {
+          "name": "keyword.operator.assignment.pseudocodi",
+          "match": "←|<-|:="
+        },
+        {
+          "name": "punctuation.accessor.pseudocodi",
+          "match": "->|\\.(?=[\\p{L}_])"
+        },
+        {
+          "name": "keyword.operator.comparison.pseudocodi",
+          "match": "≠|≤|≥|<=|>=|<>|!=|<|>|="
+        },
+        {
+          "name": "keyword.operator.arithmetic.pseudocodi",
+          "match": "[+\\-*/·]|(?<![\\p{L}\\p{N}_])(?:div|mod)(?![\\p{L}\\p{N}_])"
+        },
+        {
+          "name": "keyword.operator.logical.pseudocodi",
+          "match": "(?<![\\p{L}\\p{N}_])(?:no)(?![\\p{L}\\p{N}_])"
+        },
+        {
+          "name": "keyword.operator.logical.pseudocodi",
+          "match": "(?<=[\\s)])(?:i|o)(?=\\s+(?![←<>=≠≤≥+\\-*/:,;)\\]]|(?<![\\p{L}\\p{N}_])(?:mod|div|fins|fer|llavors|pas)(?![\\p{L}\\p{N}_])))"
+        }
+      ]
+    },
+    "builtin": {
+      "name": "support.function.builtin.pseudocodi",
+      "match": "(?<![\\p{L}\\p{N}_])(?:escriure|llegir|obrir_fitxer|tancar_fitxer|llegir_fitxer|escriure_fitxer|final_fitxer)(?![\\p{L}\\p{N}_])(?=\\s*\\()"
+    },
+    "call": {
+      "name": "entity.name.function.call.pseudocodi",
+      "match": "(?<![\\p{L}\\p{N}_])[\\p{L}_][\\p{L}\\p{N}_]*(?=\\s*\\()"
+    },
+    "field": {
+      "name": "variable.other.member.pseudocodi",
+      "match": "(?<=\\.|->)[\\p{L}_][\\p{L}\\p{N}_]*"
+    }
+  }
+}

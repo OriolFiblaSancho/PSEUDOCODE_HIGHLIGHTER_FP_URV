@@ -1,0 +1,6 @@
+node_modules
+check.mjs
+ejemplo.psc
+syntaxes/gen.mjs
+*.vsix
+.gitignore
