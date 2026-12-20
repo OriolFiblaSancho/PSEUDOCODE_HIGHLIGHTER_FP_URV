@@ -2,12 +2,15 @@
   "name": "pseudocodi-fpi",
   "displayName": "PSEUDOCODE_HIGHLIGHTER_FP_URV",
   "description": "Syntax highlighting for the FPI (URV) Catalan pseudocode.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "repository": { "type": "git", "url": "https://github.com/OriolFiblaSancho/PSEUDOCODE_HIGHLIGHTER_FP_URV.git" },
   "publisher": "local",
   "engines": { "vscode": "^1.60.0" },
   "categories": ["Programming Languages"],
+  "main": "./extension.js",
+  "activationEvents": [],
   "contributes": {
+    "markdown.markdownItPlugins": true,
     "languages": [{
       "id": "pseudocodi",
       "aliases": ["Pseudocodi FPI", "pseudocodi"],

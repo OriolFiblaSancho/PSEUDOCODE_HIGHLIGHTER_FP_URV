@@ -14,29 +14,26 @@ Proyecto de estudiante, no oficial de la URV.
 También se puede instalar desde la terminal, en la carpeta donde esté el fichero:
 
 ```bash
-code --install-extension pseudocodi-fpi-0.1.1.vsix
+code --install-extension pseudocodi-fpi-0.1.2.vsix
 ```
 
 ## Uso
 
 Abre o crea un fichero con extensión `.psc` o `.alg` y el resaltado se activa solo. En cualquier otro fichero, haz clic en el lenguaje de la barra de estado (abajo a la derecha) y elige **Pseudocodi FPI**.
 
-También funciona en el editor de Markdown, dentro de bloques ```` ```pseudocodi ```` o ```` ```psc ````.
+También funciona en Markdown, tanto en el editor como en la vista previa (`Ctrl+Shift+V`). El bloque tiene que llevar una de estas etiquetas: `pseudocodi`, `pseudocodigo`, `pseudocode`, `psc` o `alg`. Por ejemplo:
 
-```text
-algorisme exemple
-var
-    n: enter   $ Això és un comentari
-fvar
-inici
-    llegir (n)
-    si (n mod 2 = 0) llavors
-        escriure ("parell")
-    sinó
-        escriure ("senar")
-    fsi
-falgorisme
+````markdown
+```pseudocodi
+n ← n + 1   $ Comentari
 ```
+````
+
+Así se ve (imagen generada con el resaltado de la extensión):
+
+<img src="ejemplo.png" width="430" alt="Algorisme de ejemplo en pseudocódigo, con palabras clave, tipos, textos y comentarios coloreados">
+
+Los colores exactos dependen de tu tema de VS Code. En la web de GitHub el pseudocódigo no se colorea, porque GitHub no usa las extensiones de VS Code.
 
 Hay un ejemplo más completo en [`ejemplo.psc`](ejemplo.psc).
 
@@ -58,6 +55,6 @@ La gramática se genera desde `syntaxes/gen.mjs`; no edites a mano `pseudocodi.t
 
 ```bash
 node syntaxes/gen.mjs                                                # regenerar la gramática
-npm i --no-save vscode-textmate vscode-oniguruma && node check.mjs   # comprobarla
+npm i --no-save vscode-textmate vscode-oniguruma markdown-it && node check.mjs   # comprobarla
 npx @vscode/vsce package --skip-license                              # crear el .vsix
 ```

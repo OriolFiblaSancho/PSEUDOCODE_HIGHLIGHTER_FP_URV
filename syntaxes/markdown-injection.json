@@ -2,7 +2,7 @@
   "scopeName": "markdown.pseudocodi.codeblock",
   "injectionSelector": "L:text.html.markdown",
   "patterns": [{
-    "begin": "(^|\\G)(\\s*)(```)\\s*(pseudocodi|psc)\\s*$",
+    "begin": "(^|\\G)(\\s*)(```)\\s*((?i:pseudocodi|pseudocodigo|pseudocode|psc|alg))\\s*$",
     "beginCaptures": { "3": { "name": "punctuation.definition.markdown" }, "4": { "name": "fenced_code.block.language.markdown" } },
     "end": "(^|\\G)(\\2)(```)\\s*$",
     "endCaptures": { "3": { "name": "punctuation.definition.markdown" } },
